@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - ElectraStock</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header>
+        <h1>🛒 ElectraStock</h1>
+        <p>Electronic Product Management System</p>
+    </header>
+
+    <div class="auth-container">
+        <div class="card auth-card">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Get started with ElectraStock</p>
+            </div>
+
+            <div id="notification" class="notification hidden"></div>
+
+            <form id="register-form">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="johndoe" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="email@example.com" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="••••••••" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Register</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html" class="auth-link">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/users/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showNotification('Registration successful! Redirecting to login...', 'success');
+                    setTimeout(() => window.location.href = 'login.html', 2000);
+                } else {
+                    showNotification(data.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Connection error', 'error');
+            }
+        });
+
+        function showNotification(message, type) {
+            const nav = document.getElementById('notification');
+            nav.textContent = message;
+            nav.className = `notification ${type}`;
+            setTimeout(() => nav.className = 'notification hidden', 3000);
+        }
+    </script>
+</body>
+
+</html>

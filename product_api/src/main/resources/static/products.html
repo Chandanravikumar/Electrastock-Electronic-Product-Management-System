@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectraStock – Electronic Product Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <h1>🛒 ElectraStock – Electronic Product Management System</h1>
+        <p>Manage your electronic product inventory</p>
+      </div>
+      <div class="user-controls">
+        <span id="user-greeting" style="margin-right: 15px; font-weight: 500;"></span>
+        <button class="logout-btn" onclick="logout()" style="margin-right: 10px;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Notification Banner -->
+    <div id="notification" class="notification hidden"></div>
+
+    <!-- Add / Edit Form -->
+    <section class="card" id="form-section">
+      <h2 id="form-title">➕ Add New Product</h2>
+      <form id="product-form">
+        <input type="hidden" id="product-id" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" placeholder="e.g. Laptop" required />
+          </div>
+          <div class="form-group">
+            <label for="price">Price (₹)</label>
+            <input type="number" id="price" step="0.01" placeholder="e.g. 49999" required />
+          </div>
+          <div class="form-group">
+            <label for="stock">Stock</label>
+            <input type="number" id="stock" placeholder="e.g. 100" required />
+          </div>
+          <div class="form-group full-width">
+            <label for="description">Description</label>
+            <textarea id="description" rows="2" placeholder="Short description..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Add Product</button>
+          <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Products Table -->
+    <section class="card">
+      <div class="table-header">
+        <h2>📦 Products</h2>
+        <button class="btn btn-outline" onclick="loadProducts()">🔄 Refresh</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="products-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Stock</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-body">
+            <tr>
+              <td colspan="6" class="loading">Loading products...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Initialize user greeting
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (user && user.username) {
+      document.getElementById('user-greeting').textContent = `Hi, ${user.username}!`;
+    }
+  </script>
+</body>
+
+</html>
